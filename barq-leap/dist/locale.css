@@ -1,0 +1,42 @@
+@font-face{font-family:Title;src:url(art/latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Title;src:url(art/latin-ext.woff2);unicode-range:U+0100-024F;font-display:swap}
+#language svg{stroke-width:1.85}
+.playing #language{display:none}
+.languages{display:grid;gap:12px;margin-top:24px}
+.languages button{border:2px solid #8098c3;border-radius:16px;padding:10px;background:#fff;font-size:1.15rem}
+.languages button[aria-pressed=true]{background:#e1fff2;border-color:#168467}
+.languages button[aria-pressed=true]::before{content:'✓';font:900 1.2rem Arial;color:#086f58}
+html[dir=ltr] .achievement{text-align:left}
+html[dir=ltr] .achievement b{margin-right:0;margin-left:auto}
+html[dir=ltr] .menu h1{font-size:.86em}
+html[dir=ltr] .menu h1 span+span{font-size:1.04em}
+html[dir=ltr] .menu .daily{font-size:max(.177em,14px);width:auto;padding-inline:1.1em}
+html[dir=ltr] body{font-family:system-ui,sans-serif;font-weight:700}
+html[dir=ltr] .daily,html[dir=ltr] #choices .soft{font-family:inherit}
+html[dir=ltr] #choices .soft{font-size:1rem}
+html[dir=ltr] #details{font-size:1rem;line-height:1.5}
+html[dir=ltr] .shop button{font-size:.88rem}
+html[dir=ltr] nav button{width:auto;min-width:4.9em;padding-inline:.6em;border-radius:18px}
+html[dir=ltr] #dismiss{left:auto;right:13px}
+html[dir=ltr] h2{margin-inline:32px}
+@media(max-width:390px){html[dir=ltr] nav{gap:2.3vw}html[dir=ltr] nav button{font-size:13px;min-width:4.8em;padding-inline:.6em}}
+html[dir=ltr] #tip{font-size:clamp(14px,2.2vmin,23px)}
+#choices button{white-space:normal;line-height:1.15;padding-block:6px}
+#choices .ad,#choices .premium{background:#e1fff2;color:#0b584f;border-color:#167568}
+#choices .ad::before{content:'▶';color:#0d7958}
+#choices:empty{display:none}
+#details .ranking{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cad9ed;gap:10px;padding:7px}
+.ranking bdi{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#details .aurora{margin:0 auto;width:116px}
+#details .cloud{color:#116a65}
+#language{position:relative}
+nav #invite:has(use[href="#trophy"]){width:auto;min-width:5.1em;padding-inline:.5em}
+nav #invite:has(use[href="#trophy"]) svg{padding:0}
+@media(max-width:420px){nav:has(use[href="#trophy"]){gap:2vw}nav #invite:has(use[href="#trophy"]){max-width:7em;font-size:12px}}
+#tip,#islands{max-width:94vw;white-space:normal}
+@media(max-width:470px){#screen{display:none}}
+@media(max-width:369px){.tools,.resources{gap:4px}.counter{padding-inline:5px;min-width:3.12em}.round{max-width:37px;max-height:37px}}
+@media(max-width:340px){nav button{font-size:13px}.counter b{font-size:.88em}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){html[dir=ltr] nav button{font-size:13px;height:4.2em}html[dir=ltr] .menu .daily{font-size:14px}}
+@media(max-width:380px){html[dir=ltr] #choices .soft{font-size:.93rem}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){html[dir=ltr] .menu h1{font-size:.8em}}

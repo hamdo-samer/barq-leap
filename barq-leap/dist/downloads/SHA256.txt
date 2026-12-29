@@ -1,0 +1,2 @@
+d032645a9bd6bc41bd20b6fa4df6cc7223e1bf465b3fb3b49c9b50593a2cc0b0  Barq-Leap-Android.apk
+c7b93c46eee09ab2824bb9edd276700a209d246325d64bc417251a29f4ce975e  Barq-Leap-Desktop.zip

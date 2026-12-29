@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@fontsource/lalezar": "^6.0.0",
+    "@fontsource/marhey": "^6.0.0",
+    "@fontsource/tajawal": "^6.0.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "qrcode-generator": "^2.0.4",
+    "sharp": "^0.35.6"
+  }
+}

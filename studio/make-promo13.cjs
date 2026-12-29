@@ -1,0 +1,60 @@
+const fs=require('node:fs')
+const path=require('node:path')
+const {spawnSync}=require('node:child_process')
+const root=path.resolve(__dirname,'../release13/promo')
+const original=fs.readFileSync(path.resolve(__dirname,'media.cjs'),'utf8')
+const words=require('../barq-leap/dist/words')
+const {createCanvas,loadImage,GlobalFonts}=require('@napi-rs/canvas')
+const qr=require('../barq-leap/dist/qr.min')
+const drawCard=require('../barq-leap/dist/card')
+const decode=require('jsqr')
+const ffmpeg=require('@ffmpeg-installer/ffmpeg').path
+const render=(file,args)=>{
+  const run=spawnSync(file,args,{cwd:__dirname,windowsHide:true,encoding:'utf8',stdio:'inherit'})
+  if(run.status!==0)throw Error('Render failed '+file)
+}
+async function produce(lang,i) {
+  const out=path.join(root,lang)
+  fs.mkdirSync(out,{recursive:true})
+  const tr=k=>words[k][i]
+  let source=original.replace("path.join(__dirname,'../launch')",JSON.stringify(out))
+    .replace("if(name==='cover.jpg')fs.copyFileSync(path.join(out,name),file(name))","")
+    .replace("const ink=", "GlobalFonts.registerFromPath(file('art/latin.woff2'),'Barq')\nGlobalFonts.registerFromPath(file('art/latin-ext.woff2'),'Barq')\nconst ink=")
+    .replace('c.fillText(s,x,y)','c.fillText(s,x,y,660)').replaceAll('c.strokeText(s,x,y)','c.strokeText(s,x,y,660)').replace('c.strokeText(s,x,y+line*.38)','c.strokeText(s,x,y+line*.38,660)')
+    .replace("frame<45?'هل تعبر 12 جزيرة؟':'العب مجاناً'",'frame<45?'+JSON.stringify(tr('canCross'))+':'+JSON.stringify(['العب مجاناً','Play for free','Ücretsiz oyna'][i]))
+    .replace("frame<45?'بضغطة واحدة لكل قفزة':'وتحدَّ أصدقاءك'",'frame<45?'+JSON.stringify(['بضغطة واحدة لكل قفزة','One touch per jump','Her atlayış tek dokunuş'][i])+':'+JSON.stringify(tr('inviteFriends')))
+  if(i){
+    source=source.replace("c.direction='rtl'","c.direction='ltr'")
+      .replace(/  text\(c,'قفزة'.+\r?\n  text\(c,'برق'.+/,"  text(c,'Barq',-sz*.89,0,sz*.81,'#fffdf2',sz*.106)\n  text(c,'Leap',sz*.86,0,sz*.81,'#ffda22',sz*.106)")
+      .replace("const code=['fox'", "const code=['fox'")
+      .replace("code.replace(",JSON.stringify("const t=k=>k==='nice'?'"+tr('nice')+"':'"+tr('perfect')+"'\n")+"+code.replace(")
+      .replace('تحدّي الجزر الطائرة',i===1?'Sky islands':'Gökyüzü adaları')
+      .replace('تحدّي اليوم',tr('daily')).replace(" من 12"," / 12")
+      .replace('اضغط مطوّلاً ثم أفلت',i===1?'Hold and release':'Basılı tut ve bırak')
+      .replace('أصِب المنتصف',i===1?'Hit the center':'Ortasına in')
+      .replace('اجمع البلورات',i===1?'Collect crystals':'Kristalleri topla')
+      .replace('احذر الجزر المتحرّكة!',i===1?'Moving islands ahead!':'Hareketli adalara dikkat!')
+      .replace(' نقطة',i===1?' points':' puan')
+  }
+  const src=path.resolve(__dirname,'promo-'+lang+'.cjs')
+  fs.writeFileSync(src,source)
+  render(process.execPath,[src,'--movie'])
+  render(ffmpeg,['-v','error','-i',path.join(out,'barq.mp4'),'-f','null','-'])
+  const card=createCanvas(900,1600)
+  const art=await loadImage(path.resolve(__dirname,'../barq-leap/dist/art/phone.webp'))
+  const url='https://barq-leap.authenticcalf32.chatgpt.site/?daily=1&lang='+lang
+  drawCard(card,art,qr,url,null,tr,lang)
+  const jpg=card.toBuffer('image/jpeg',95)
+  const small=createCanvas(360,640),ctx=small.getContext('2d')
+  ctx.drawImage(await loadImage(jpg),0,0,360,640)
+  const actual=decode(ctx.getImageData(0,0,360,640).data,360,640)
+  if(actual?.data!==url)throw Error('QR '+lang)
+  fs.writeFileSync(path.join(out,'invite.jpg'),jpg)
+  fs.writeFileSync(path.join(out,'preview.jpg'),small.toBuffer('image/jpeg',95))
+  console.log('Verified video and QR '+lang)
+}
+async function main(){
+  for(const f of ['title','latin','latin-ext'])GlobalFonts.registerFromPath(path.resolve(__dirname,'../barq-leap/dist/art/'+f+'.woff2'),'Title')
+  for(const [i,lang] of ['ar','en','tr'].entries())await produce(lang,i)
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

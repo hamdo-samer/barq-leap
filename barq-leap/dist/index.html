@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#258aea">
+<title>قفزة برق | مغامرة الجزر الطائرة</title>
+<meta name="description" content="ساعد الثعلب برق على عبور الجزر الطائرة. اضغط مطولاً وصوّب قفزتك، ثم شارك نتيجتك في تحدي اليوم المجاني!">
+<meta property="og:title" content="قفزة برق | هل تجتاز الجزر الـ12؟">
+<meta property="og:description" content="تحدَّ أصدقاءك في مسار جديد كل يوم. العب مجاناً في المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://barq-leap.authenticcalf32.chatgpt.site/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/bolt.svg">
+<link rel="preload" href="art/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dialogs.css">
+<link rel="stylesheet" href="locale.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="art/app-192.png">
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 9H21M3 15H21"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path d="M16 10L21 15M16 15L21 10"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7 8C7 2 17 2 17 8C17 12 12 11 12 15M12 19V19.6" stroke-width="3.4"/></symbol>
+<symbol id="trophy" viewBox="0 0 32 32">
+<g stroke="#8a471b" stroke-width="1.8" fill="#ffbf1c"><path d="M10 7H2Q1 17 12 18M22 7H30Q31 17 20 18" fill="none" stroke="#ffd552" stroke-width="3"/>
+<path d="M14 17H18V24L24 26V29H8V26L14 24Z"/><path d="M6 4H26C26 25 6 25 6 4Z"/></g>
+<path d="M7 5H19Q17 15 11 16Q8 14 7 5" fill="#ffe665" stroke="none"/>
+<path d="M16 6L17.6 9L21 9.6L18.5 12L19 15L16 13.5L13 15L13.5 12L11 9.6L14.4 9Z" stroke="none" fill="#fffce0"/></symbol>
+<symbol id="crystal" viewBox="0 0 32 32">
+<path d="M2 12L8 5H24L30 12L16 28Z" fill="#0f9ffe" stroke="#184488" stroke-width="3"/>
+<g stroke="none"><path d="M2 12L8 5H24L30 12Z" fill="#a1ffff"/><path d="M2 12H10L16 28Z" fill="#22e7ff"/><path d="M10 12L16 5L22 12L16 28Z" fill="#4af9ff"/><path d="M10 12H22L16 28Z" fill="#12c8ff"/><path d="M10 12L16 5H8Z" fill="white"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2.8L21 11Q23 12 21 13L8 21.2Q5 23 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="calendar" viewBox="0 0 32 32">
+<path d="M4 7H28V27H4Z" stroke-width="4" stroke="white" fill="white"/><path d="M2 12V7Q2 4 5 4H27Q30 4 30 7V12" fill="#ff6973" stroke="none"/>
+<path d="M9 2V7M23 2V7" stroke-width="3" stroke="#fff"/>
+<path d="M16 14L18 18L23 18.5L19 22L20 26L16 24L12 26L13 22L9 18.5L14 18Z" stroke="none" fill="#ffaf18"/></symbol>
+<symbol id="shirt" viewBox="0 0 32 32">
+<path d="M10 4L2 9L5 16L9 14V28H23V14L27 16L30 9L22 4Q16 12 10 4Z" stroke="#194279" fill="#28e6db"/>
+<path d="M10 5Q16 14 22 5M11 24H21" stroke="#a4fff3"/>
+<path d="M16 12L17.5 15L21 15L18 17.5L19 21L16 19L13 21L14 17.5L11 15L14.5 15Z" fill="#ffde50" stroke="none"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M8 11L16 6M8 13L16 18"/><g fill="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/></g></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 6V18M16 6V18" stroke-width="5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5" stroke-width="3.5"/></symbol>
+<symbol id="medal" viewBox="0 0 32 32">
+<path d="M5 2H12L18 13H10ZM27 2H20L14 13H22Z" stroke="#d9425c" fill="#ff6884"/>
+<circle cx="16" cy="20" r="10" stroke="#ed8b15" fill="#ffe465"/>
+<path d="M16 13L18 17L23 18L19 21L20 26L16 23L12 26L13 21L9 18L14 17Z" fill="#ff9d08" stroke="#fff29c" stroke-width="1"/></symbol>
+</svg>
+<main id="app">
+  <section id="home">
+    <div class="motes" aria-hidden="true"></div>
+    <div class="menu">
+      <h1 aria-label="قفزة برق"><span data-word="قفزة">قفزة</span> <span data-word="برق">برق</span><i></i></h1>
+      <button class="primary" id="start"><svg><use href="#play"/></svg>العب الآن</button>
+      <button class="daily" id="daily"><svg><use href="#calendar"/></svg>تحدّي اليوم</button>
+    </div>
+    <nav aria-label="قائمة اللعبة">
+      <button id="closet"><svg><use href="#shirt"/></svg>الأزياء</button>
+      <button id="stats"><svg><use href="#medal"/></svg>الإنجازات</button>
+      <button id="invite"><svg><use href="#share"/></svg>مشاركة</button>
+    </nav>
+  </section>
+  <section id="field" hidden>
+    <canvas id="scene" tabindex="0" aria-label="اضغط مطولاً ثم أفلت للقفز، أو استخدم مفتاح المسافة"></canvas>
+    <div id="hud"><b id="score">0</b><span id="islands"></span></div>
+    <div id="tip"><span></span><div id="meter" hidden><i></i></div></div>
+  </section>
+  <header>
+    <div class="resources">
+      <button class="counter" id="records" aria-label="أفضل نتيجة"><svg><use href="#trophy"/></svg><b id="best">0</b></button>
+      <button class="counter" id="gems" aria-label="رصيد البلورات"><svg><use href="#crystal"/></svg><b id="balance">0</b></button>
+    </div>
+    <div class="tools">
+      <button class="round" id="pauseBtn" aria-label="إيقاف مؤقت" hidden><svg><use href="#pause"/></svg></button>
+      <button class="round" id="language" aria-label="اللغة"><svg><use href="#globe"/></svg></button>
+      <button class="round" id="sound" aria-label="كتم الصوت"><svg><use href="#vol"/></svg></button>
+      <button class="round" id="guide" aria-label="طريقة اللعب"><svg><use href="#help"/></svg></button>
+      <button class="round" id="screen" aria-label="ملء الشاشة"><svg><use href="#full"/></svg></button>
+    </div>
+  </header>
+  <dialog id="modal" aria-labelledby="heading">
+    <button class="round" id="dismiss" aria-label="إغلاق"><svg><use href="#close"/></svg></button>
+    <h2 id="heading"></h2>
+    <div id="details"></div>
+    <div id="choices"></div>
+    <a id="support" href="https://hamdoboariqledupst.itch.io/barq-leap/donate"
+       target="_blank" rel="noopener noreferrer" hidden
+       aria-label="دعم اختياري لتطوير قفزة برق على itch.io في تبويب جديد">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 21 3.7 12.5C-2 6.4 6.4-1 12 5.4 17.6-1 26 6.4 20.3 12.5Z"/>
+      </svg>
+      <span>دعم اختياري للعبة على <bdi dir="ltr">itch.io</bdi></span>
+    </a>
+  </dialog>
+  <output id="toast" role="status" hidden></output>
+  <noscript>فعّل جافاسكربت لتشغيل اللعبة.</noscript>
+</main>
+<script src="engine.js"></script>
+<script src="progress.js"></script>
+<script src="fox.js"></script>
+<script src="scene.js"></script>
+<script src="audio.js"></script>
+<script src="qr.min.js"></script>
+<script src="duel.js"></script>
+<script src="card.js"></script>
+<script src="invite.js"></script>
+<script src="words.js"></script>
+<script src="language.js"></script>
+<script src="offline.js"></script>
+<script src="commerce.js"></script>
+<script src="portal.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
